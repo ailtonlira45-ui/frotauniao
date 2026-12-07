@@ -1,99 +1,262 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172554">
-<title>Estoque Fácil</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frota União BR | Controle de viagens</title>
 <style>
-:root{--navy:#172554;--blue:#2563eb;--bg:#f3f6fb;--text:#172033;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--red:#dc2626;--orange:#d97706}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text)}
-header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:23px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#dbeafe;font-size:12px}
-.wrap{max-width:1180px;margin:24px auto;padding:0 18px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:11px 15px;font-weight:650;cursor:pointer;font-size:14px;transition:.15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}.primary{background:var(--blue);color:white}.white{background:white;color:var(--navy)}.soft{background:#eaf1ff;color:#1d4ed8}.danger{background:#fee2e2;color:#b91c1c}.dark{background:var(--navy);color:white}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:26px;margin-top:5px}.stat span{font-size:12px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 3px 14px #0f172a08}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}
-.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:700;color:#475569}.field input,.field select,.search{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:white;color:var(--text);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.span2{grid-column:span 2}.barcode-row{display:flex;gap:8px}.barcode-row input{flex:1;min-width:0}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:17px}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{max-width:360px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th{text-align:left;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #edf1f6;font-size:13px}tr:last-child td{border-bottom:0}.product-name{font-weight:700}.sub{display:block;color:var(--muted);font-size:11px;margin-top:3px}.qty{font-weight:750}.low{color:var(--red)}.ok{color:var(--green)}.actions{display:flex;gap:6px}.mini{padding:7px 9px;font-size:12px;border-radius:8px}.empty{text-align:center;padding:35px;color:var(--muted)}
-#scannerModal{display:none;position:fixed;inset:0;background:#0b1220cc;z-index:5;align-items:center;justify-content:center;padding:18px}#scannerModal.open{display:flex}.scanner{background:white;border-radius:18px;padding:18px;width:min(520px,100%)}.scanner video{width:100%;max-height:330px;background:#0f172a;border-radius:12px;object-fit:cover;margin:12px 0}.scanline{height:3px;background:#22c55e;box-shadow:0 0 12px #22c55e;position:relative;margin-top:-180px;margin-bottom:177px;pointer-events:none}.scanner-note{font-size:13px;color:var(--muted)}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:white;padding:12px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;display:none;z-index:10;font-size:13px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.top-actions{justify-content:flex-end}}
-@media(max-width:520px){.wrap{margin:15px auto;padding:0 12px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.span2{grid-column:span 1}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.brand h1{font-size:17px}header{padding:17px 14px}.top-actions button{padding:9px 11px;font-size:12px}}
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#21a4c7;--bg:#f3f6fa;--card:#fff;--muted:#718096;--line:#e4eaf1;--green:#16845b;--red:#c44747;--shadow:0 8px 24px #18324b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#203044}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:linear-gradient(180deg,#071a2d 0%,#0d3152 100%);color:#fff;padding:25px 17px;flex-shrink:0;border-right:4px solid #1596c2}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 28px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#21a4c7,#1769aa);display:grid;place-items:center;font-size:22px}.brand b{display:block;font-size:17px;letter-spacing:.3px}.brand small{color:#a9bacb}.nav-label{font-size:10px;color:#b9d5e9;letter-spacing:1.5px;padding:12px 12px 7px}.nav button{display:flex;gap:12px;align-items:center;width:100%;border:1px solid transparent;background:#ffffff0a;color:#f1f6fb;padding:13px 12px;border-radius:10px;text-align:left;cursor:pointer;margin:5px 0;font:600 14px inherit;transition:.18s}.nav button.active,.nav button:hover{background:#087eae;color:#fff;border-color:#54c7ec;box-shadow:0 5px 16px #0003}.nav .ico{width:20px;text-align:center}.side-foot{position:sticky;top:90vh;color:#c0d6e8;font-size:11px;padding:22px 10px}.main{flex:1;min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.topbar small{color:var(--muted)}.topbar strong{font-size:17px}.content{padding:30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.page-head h1{margin:0;font-size:25px;color:var(--navy)}.page-head p{margin:5px 0 0;color:var(--muted)}button,.btn{cursor:pointer;font:600 13px inherit}.primary{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;box-shadow:0 4px 10px #1769aa20}.primary:hover{background:#12588f}.secondary{border:1px solid var(--line);background:#fff;color:#34465a;padding:10px 14px;border-radius:9px}.danger{color:var(--red);border:1px solid #f0d5d5;background:#fff;padding:8px 11px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stat,.panel,.truck-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:19px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:26px;font-weight:750;color:var(--navy);margin-top:8px}.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}.panel{padding:21px;margin-top:19px}.panel h3{margin:0 0 16px;color:var(--navy);font-size:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;color:#7b8998;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f8fafc}td,th{padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}td{font-size:13px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:34px}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:17px}.truck-card{overflow:hidden}.truck-photo{height:150px;background:#eaf0f5;display:grid;place-items:center;color:#9aabba;font-size:42px;background-size:cover;background-position:center}.truck-info{padding:17px}.truck-info h3{margin:0 0 4px}.plate{display:inline-block;background:#eaf3fb;color:#1769aa;padding:4px 8px;border-radius:6px;font-weight:800;font-size:12px;letter-spacing:1px}.truck-meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:650;color:#526174}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce4ec;border-radius:8px;background:#fff;color:#203044;font:14px inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#5b9bd0;box-shadow:0 0 0 3px #1769aa12}input[type=file]{padding:8px}input[type=file]::file-selector-button{border:0;background:#eaf3fb;color:#1769aa;padding:7px 10px;border-radius:6px;margin-right:9px}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.notice{background:#edf7fb;border:1px solid #d5ebf4;padding:12px 14px;border-radius:9px;color:#315b70;font-size:12px;margin-bottom:18px}.badge{font-size:11px;padding:5px 8px;border-radius:20px;background:#e8f6ef;color:var(--green);font-weight:700}.km{font-weight:750;color:var(--navy)}.modal-back{display:none;position:fixed;inset:0;background:#10243a88;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{background:#fff;border-radius:16px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{margin:0;color:var(--navy);font-size:20px}.close{border:0;background:#f0f3f6;border-radius:8px;width:34px;height:34px;font-size:20px}.toast{position:fixed;right:22px;bottom:22px;background:#16334d;color:white;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #0003;display:none;z-index:9}.toast.show{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input{max-width:260px}.subtle{font-size:12px;color:var(--muted)}.progress{height:9px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:9px 0 6px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#087eae,#20b7d4);border-radius:20px;transition:width .35s}body.dark .progress{background:#26384d}.label{color:var(--muted);font-size:12px}.hint{font-size:11px;color:var(--muted)}.trip-route{font-weight:650}.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,1fr)}.content{padding:22px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px 14px}.brand{padding:0 4px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.topbar{height:56px;padding:0 18px}.content{padding:18px 14px}.page-head{align-items:flex-start;flex-direction:column}.grid{gap:10px}.stat{padding:14px}.stat .value{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.cards{grid-template-columns:1fr}}
+
+body.dark{--bg:#0b1420;--card:#142235;--navy:#e6eef7;--line:#26384d;--muted:#9aadc1;color:#e5edf5}
+body.dark .topbar,body.dark .panel,body.dark .stat,body.dark .truck-card,body.dark .modal{background:#142235;border-color:#26384d;color:#e5edf5}
+body.dark .topbar{border-bottom-color:#26384d}
+body.dark .topbar strong,body.dark .page-head h1,body.dark .stat .value,body.dark .panel h3,body.dark .modal-head h2,body.dark .km{color:#e6eef7}
+body.dark th{background:#1b2c42;color:#a9bbce}
+body.dark td{border-bottom-color:#26384d}
+body.dark input,body.dark select,body.dark textarea{background:#0e1b2b;color:#e5edf5;border-color:#30445b}
+body.dark .secondary{background:#1b2c42;color:#e5edf5;border-color:#30445b}
+body.dark .truck-photo{background-color:#1b2c42}body.dark .progress{background:#26384d}
+body.dark .notice{background:#122d40;border-color:#244b62;color:#b9d9e8}
+body.dark .plate{background:#173653;color:#b9dcf7}
+body.dark .badge{background:#153d34;color:#8ce0bd}
+body.dark .close{background:#26384d;color:#fff}
+body.dark .danger{background:#321f25;border-color:#57313a;color:#ffaaaa}
+body.dark .nav button.active,body.dark .nav button:hover{background:#087eae;border-color:#54c7ec;color:#fff}
+
+
+/* Efeito 3D nos botões */
+button,.btn{position:relative;transform:translateY(0);transition:transform .14s ease,box-shadow .14s ease,filter .14s ease}
+.primary{background:linear-gradient(180deg,#2388c8 0%,#10578f 100%);border:1px solid #0b4b7d;box-shadow:0 5px 0 #083b64,0 8px 14px #0b294522;color:#fff}
+.primary:hover{background:linear-gradient(180deg,#2b9add 0%,#1769aa 100%);transform:translateY(-2px);box-shadow:0 7px 0 #083b64,0 11px 18px #0b294533}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #083b64,0 3px 7px #0b294522}
+.secondary{background:linear-gradient(180deg,#fff 0%,#e9eff5 100%);border:1px solid #c7d3df;box-shadow:0 4px 0 #bdc9d5,0 6px 10px #18324b12;color:#263d54}
+.secondary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #bdc9d5,0 9px 14px #18324b1c}
+.secondary:active{transform:translateY(2px);box-shadow:0 1px 0 #bdc9d5}
+.danger{box-shadow:0 4px 0 #e6caca,0 6px 10px #8b292912}
+.danger:active{transform:translateY(2px);box-shadow:0 1px 0 #e6caca}
+.close{box-shadow:0 3px 0 #d7dfe7}
+.trip-row{cursor:pointer;transition:background .15s}
+.trip-row:hover{background:#edf6fc}
+.trip-row:focus{outline:2px solid #2589c7;outline-offset:-2px}
+.trip-open-hint{font-size:10px;color:#1769aa;font-weight:700}
+body.dark .secondary{background:linear-gradient(180deg,#263d57 0%,#172a40 100%);border-color:#3c5875;box-shadow:0 4px 0 #0a1725,0 6px 10px #0003;color:#f0f6fc}
+body.dark .secondary:hover{box-shadow:0 6px 0 #0a1725,0 9px 14px #0004}
+body.dark .trip-row:hover{background:#1c344d}
+body.dark .close{box-shadow:0 3px 0 #0b1725}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-item{padding:13px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;min-width:0}
+.detail-item.full{grid-column:1/-1}
+.detail-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:750;margin-bottom:5px}
+.detail-value{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.detail-hero{padding:17px;border-radius:12px;background:linear-gradient(135deg,#0c3152,#087eae);color:#fff;margin-bottom:15px}
+.detail-hero small{color:#c8e7f5}
+.detail-hero strong{display:block;font-size:19px;margin-top:4px}
+body.dark .detail-item{background:#0e1b2b;border-color:#30445b}
+@media(max-width:650px){.detail-grid{grid-template-columns:1fr}.detail-item.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">▦</div><div><h1>Estoque Fácil</h1><p>Controle simples e profissional do seu estoque</p></div></div>
- <div class="top-actions"><button class="white" onclick="exportCSV()">↓ Exportar CSV</button><button class="white" onclick="document.getElementById('importFile').click()">↑ Importar</button><input id="importFile" type="file" accept=".csv,.json" hidden onchange="importFile(event)"></div>
-</header>
-<main class="wrap">
- <section class="stats">
-  <div class="stat"><small>Produtos cadastrados</small><strong id="totalProducts">0</strong><span>Itens diferentes no catálogo</span></div>
-  <div class="stat"><small>Unidades em estoque</small><strong id="totalUnits">0</strong><span>Soma das quantidades</span></div>
-  <div class="stat"><small>Estoque baixo</small><strong id="lowCount">0</strong><span>Abaixo do mínimo definido</span></div>
-  <div class="stat"><small>Valor estimado</small><strong id="stockValue">R$ 0,00</strong><span>Quantidade × custo unitário</span></div>
- </section>
- <section class="panel" id="formPanel">
-  <div class="panel-head"><div><h2 id="formTitle">＋ Cadastrar produto</h2><div class="muted">Leia o código de barras ou preencha os dados manualmente.</div></div><button class="soft" onclick="openScanner()">▦ Ler código</button></div>
-  <form id="productForm">
-   <input type="hidden" id="editId">
-   <div class="form-grid">
-    <div class="field span2"><label for="name">Nome do produto *</label><input id="name" required placeholder="Ex.: Café 500 g"></div>
-    <div class="field"><label for="barcode">Código de barras</label><div class="barcode-row"><input id="barcode" placeholder="Bipe ou digite"><button type="button" class="soft" onclick="openScanner()">▦</button></div></div>
-    <div class="field"><label for="category">Categoria</label><input id="category" placeholder="Ex.: Mercearia"></div>
-    <div class="field"><label for="quantity">Quantidade atual *</label><input id="quantity" type="number" min="0" step="1" value="0" required></div>
-    <div class="field"><label for="minimum">Estoque mínimo</label><input id="minimum" type="number" min="0" step="1" value="5"></div>
-    <div class="field"><label for="cost">Custo unitário (R$)</label><input id="cost" type="number" min="0" step="0.01" value="0"></div>
-    <div class="field"><label for="price">Preço de venda (R$)</label><input id="price" type="number" min="0" step="0.01" value="0"></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">🚚</div><div><b>Frota União BR</b><small>Gestão de viagens</small></div></div>
+ <div class="nav-label">MENU PRINCIPAL</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Visão geral</button>
+  <button data-page="trucks"><span class="ico">🚛</span> Caminhões</button>
+  <button data-page="trips"><span class="ico">⇄</span> Viagens</button>
+  <button data-page="reports"><span class="ico">▤</span> Relatórios</button>
+ </nav>
+ <div class="side-foot">Frota União BR · Controle operacional<br>Seus dados ficam neste dispositivo</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><strong id="topTitle">Visão geral</strong><br><small>Controle de frota e quilometragem</small></div><div style="display:flex;align-items:center;gap:10px"><button class="secondary" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Alternar tema">☾ Tema escuro</button><span class="badge">● Sistema local</span></div></header>
+ <div class="content">
+  <section class="page active" id="dashboard">
+   <div class="page-head"><div><h1>Painel da frota</h1><p>Acompanhe seus caminhões e movimentações.</p></div><button class="primary" onclick="openTrip()">＋ Iniciar viagem</button></div>
+   <div class="grid">
+    <div class="stat"><div class="label">Caminhões cadastrados</div><div class="value" id="sTrucks">0</div><div class="hint">Veículos na sua frota</div></div>
+    <div class="stat"><div class="label">Viagens registradas</div><div class="value" id="sTrips">0</div><div class="hint">Histórico total</div></div>
+    <div class="stat"><div class="label">Quilômetros rodados</div><div class="value" id="sKm">0 km</div><div class="hint">Soma das viagens finalizadas</div></div>
+    <div class="stat"><div class="label">Viagens em andamento</div><div class="value" id="sActive">0</div><div class="hint">Operações abertas</div></div>
    </div>
-   <div class="form-actions"><button type="button" class="soft" onclick="resetForm()">Limpar</button><button class="primary" type="submit" id="saveBtn">Salvar produto</button></div>
-  </form>
- </section>
- <section class="panel">
-  <div class="panel-head"><div><h2>📦 Produtos em estoque</h2><div class="muted">Pesquise pelo nome, categoria ou código de barras.</div></div></div>
-  <div class="toolbar"><input class="search" id="search" placeholder="⌕  Buscar produto..." oninput="render()"><select class="search" id="filter" style="max-width:190px" onchange="render()"><option value="all">Todos os produtos</option><option value="low">Estoque baixo</option><option value="ok">Estoque normal</option></select></div>
-  <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Produto</th><th>Código</th><th>Quantidade</th><th>Custo</th><th>Venda</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="productRows"></tbody></table><div class="empty" id="empty">Nenhum produto cadastrado ainda. Comece adicionando o primeiro produto acima.</div></div>
- </section>
- <p class="muted" style="text-align:center;margin:22px 0">Seus dados ficam salvos neste dispositivo e navegador. Faça exportações de backup regularmente.</p>
+   <div class="panel" id="tripPercentPanel"><h3>Indicadores de viagens</h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+      <div><div class="label">Viagens concluídas</div><div class="value" id="pctDone">0%</div><div class="progress"><span id="barDone"></span></div><div class="hint" id="countDone">0 de 0 viagens</div></div>
+      <div><div class="label">Viagens em andamento</div><div class="value" id="pctActive">0%</div><div class="progress"><span id="barActive"></span></div><div class="hint" id="countActive">0 de 0 viagens</div></div>
+    </div>
+   </div>
+   <div class="panel"><h3>Últimas viagens</h3><div class="table-wrap" id="recent"></div></div>
+   <div class="panel"><h3>Frota cadastrada</h3><div class="cards" id="dashTrucks"></div></div>
+  </section>
+  <section class="page" id="trucks">
+   <div class="page-head"><div><h1>Cadastro de caminhões</h1><p>Cadastre cada veículo e mantenha o hodômetro atualizado automaticamente.</p></div><button class="primary" onclick="openTruck()">＋ Cadastrar caminhão</button></div>
+   <div class="notice">O KM informado no cadastro será o ponto de partida da primeira viagem. Ao finalizar uma viagem, o KM final será salvo automaticamente como KM inicial da próxima.</div>
+   <div class="cards" id="truckList"></div>
+  </section>
+  <section class="page" id="trips">
+   <div class="page-head"><div><h1>Controle de viagens</h1><p>Registre origem, destino e quilometragem de cada percurso.</p></div><button class="primary" onclick="openTrip()">＋ Iniciar viagem</button></div>
+   <div class="toolbar"><input id="tripSearch" placeholder="Buscar placa, origem ou destino..." oninput="renderTrips()"><select id="tripFilter" onchange="renderTrips()" style="max-width:180px"><option value="">Todas as viagens</option><option value="active">Em andamento</option><option value="done">Finalizadas</option></select></div>
+   <div class="panel"><div class="table-wrap" id="tripTable"></div></div>
+  </section>
+  <section class="page" id="reports">
+   <div class="page-head"><div><h1>Relatórios</h1><p>Resumo de quilometragem e histórico da operação.</p></div><div class="toolbar"><button class="secondary" onclick="exportCSV()">⇩ Exportar CSV</button><button class="secondary" onclick="backup()">Backup dos dados</button></div></div>
+   <div class="grid">
+    <div class="stat"><div class="label">KM total registrado</div><div class="value" id="rKm">0 km</div></div>
+    <div class="stat"><div class="label">Viagens concluídas</div><div class="value" id="rTrips">0</div></div>
+    <div class="stat"><div class="label">Média por viagem</div><div class="value" id="rAvg">0 km</div></div>
+    <div class="stat"><div class="label">Veículos ativos</div><div class="value" id="rTrucks">0</div></div>
+   </div>
+   <div class="panel"><h3>Quilometragem por caminhão</h3><div class="table-wrap" id="reportTable"></div></div>
+   <div class="panel"><h3>Banco de dados e segurança</h3><p class="subtle">O Frota União BR utiliza banco de dados local IndexedDB do navegador, mais adequado para armazenar cadastros, viagens e fotos do que o armazenamento simples. Os dados ficam neste dispositivo e navegador. Faça backups regularmente. Para sincronizar entre computadores e celulares, será necessário conectar a um servidor com banco de dados online.</p><div class="toolbar"><button class="secondary" onclick="document.getElementById('restoreFile').click()">Importar backup</button><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"></div></div>
+  </section>
+ </div>
 </main>
-<div id="scannerModal"><div class="scanner"><div class="panel-head"><div><h2>▦ Leitor de código de barras</h2><div class="muted">Aponte a câmera para o código do produto.</div></div><button class="danger mini" onclick="closeScanner()">Fechar</button></div><video id="video" playsinline></video><div class="scanner-note" id="scanStatus">Solicitando acesso à câmera...</div><div class="form-actions"><button class="soft" onclick="closeScanner()">Cancelar leitura</button></div></div></div>
-<div id="toast"></div>
+</div>
+<div class="modal-back" id="truckModal"><div class="modal"><div class="modal-head"><h2 id="truckModalTitle">Cadastrar caminhão</h2><button class="close" onclick="closeModal('truckModal')">×</button></div><form id="truckForm"><input type="hidden" id="truckId"><div class="form-grid">
+ <div class="field"><label>Placa *</label><input id="truckPlate" required maxlength="8" placeholder="ABC1D23" style="text-transform:uppercase"></div>
+ <div class="field"><label>Marca</label><input id="truckBrand" placeholder="Ex.: Volvo, Mercedes-Benz"></div>
+ <div class="field"><label>Modelo</label><input id="truckModel" placeholder="Ex.: FH 460"></div>
+ <div class="field"><label>KM atual do caminhão *</label><input id="truckKm" type="number" min="0" step="0.1" required placeholder="Ex.: 125430"></div>
+ <div class="field"><label>Foto do caminhão</label><input id="truckPhoto" type="file" accept="image/*"></div>
+ <div class="field full"><div class="subtle">O KM atual será usado automaticamente ao iniciar a primeira viagem. Depois, o sistema assume o KM final da última viagem concluída.</div></div>
+ </div><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('truckModal')">Cancelar</button><button class="primary" type="submit">Salvar caminhão</button></div></form></div></div>
+<div class="modal-back" id="tripModal"><div class="modal"><div class="modal-head"><h2>Iniciar nova viagem</h2><button class="close" onclick="closeModal('tripModal')">×</button></div><form id="tripForm"><div class="form-grid">
+ <div class="field full"><label>Caminhão / placa *</label><select id="tripTruck" required onchange="updateTripStart()"><option value="">Selecione o caminhão</option></select></div>
+ <div class="field"><label>KM inicial automático</label><input id="tripStartKm" readonly placeholder="Selecione um caminhão"></div>
+ <div class="field"><label>Data e hora de saída *</label><input id="tripStartDate" type="datetime-local" required></div>
+ <div class="field"><label>Destino inicial / origem *</label><input id="tripOrigin" required placeholder="Cidade, endereço ou local"></div>
+ <div class="field"><label>Destino final *</label><input id="tripDestination" required placeholder="Cidade, endereço ou local"></div>
+ <div class="field full"><label>Observações</label><textarea id="tripNotes" rows="2" placeholder="Informações adicionais (opcional)"></textarea></div>
+ </div><div class="notice" style="margin-top:16px;margin-bottom:0">Ao iniciar, o KM inicial fica registrado. Para concluir a viagem, informe o KM final. Esse valor atualizará automaticamente o hodômetro do caminhão.</div><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('tripModal')">Cancelar</button><button class="primary" type="submit">Iniciar viagem</button></div></form></div></div>
+<div class="modal-back" id="finishModal"><div class="modal"><div class="modal-head"><h2>Finalizar viagem</h2><button class="close" onclick="closeModal('finishModal')">×</button></div><form id="finishForm"><input type="hidden" id="finishTripId"><div class="notice" id="finishInfo"></div><div class="form-grid"><div class="field"><label>KM inicial</label><input id="finishStartKm" readonly></div><div class="field"><label>KM final *</label><input id="finishEndKm" type="number" min="0" step="0.1" required placeholder="Informe o hodômetro atual"></div><div class="field"><label>Data e hora de chegada *</label><input id="finishDate" type="datetime-local" required></div><div class="field full"><label>Observações de chegada</label><textarea id="finishNotes" rows="2"></textarea></div></div><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('finishModal')">Cancelar</button><button class="primary" type="submit">Finalizar e atualizar KM</button></div></form></div></div>
+
+<div class="modal-back" id="tripDetailsModal"><div class="modal"><div class="modal-head"><h2>Detalhes da viagem</h2><button class="close" onclick="closeModal('tripDetailsModal')">×</button></div><div id="tripDetailsContent"></div><div class="form-actions"><button class="secondary" onclick="closeModal('tripDetailsModal')">Fechar</button><button class="primary" id="detailEditBtn" onclick="openEditTrip()">✎ Editar viagem</button><button class="primary" id="detailFinishBtn" onclick="finishFromDetails()">Finalizar viagem</button></div></div></div>
+<div class="modal-back" id="editTripModal"><div class="modal"><div class="modal-head"><h2>Editar viagem</h2><button class="close" onclick="closeModal('editTripModal')">×</button></div><form id="editTripForm"><input type="hidden" id="editTripId"><div class="form-grid">
+ <div class="field"><label>Caminhão / placa</label><input id="editTripTruck" readonly></div>
+ <div class="field"><label>Status</label><input id="editTripStatus" readonly></div>
+ <div class="field"><label>Destino inicial / origem *</label><input id="editTripOrigin" required></div>
+ <div class="field"><label>Destino final *</label><input id="editTripDestination" required></div>
+ <div class="field"><label>KM inicial *</label><input id="editTripStartKm" type="number" min="0" step="0.1" required></div>
+ <div class="field"><label>KM final</label><input id="editTripEndKm" type="number" min="0" step="0.1" placeholder="Deixe vazio se estiver em andamento"></div>
+ <div class="field"><label>Data e hora de saída *</label><input id="editTripStartDate" type="datetime-local" required></div>
+ <div class="field"><label>Data e hora de chegada</label><input id="editTripFinishDate" type="datetime-local"></div>
+ <div class="field full"><label>Observações de saída</label><textarea id="editTripNotes" rows="2"></textarea></div>
+ <div class="field full"><label>Observações de chegada</label><textarea id="editTripFinishNotes" rows="2"></textarea></div>
+ </div><div class="notice" style="margin-top:15px">A alteração do KM final também atualiza o hodômetro do caminhão quando esta for a viagem concluída mais recente dele.</div><div class="form-actions"><button type="button" class="secondary" onclick="closeModal('editTripModal')">Cancelar</button><button class="primary" type="submit">Salvar alterações</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
 <script>
-let products=JSON.parse(localStorage.getItem('estoque_facil_v1')||'[]');
-let stream=null, scanning=false, detector=null, scanLoop=null;
-const $=id=>document.getElementById(id);
-const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function persist(){localStorage.setItem('estoque_facil_v1',JSON.stringify(products));render()}
-function notify(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
-function render(){
- const total=products.reduce((s,p)=>s+Number(p.quantity),0),low=products.filter(p=>Number(p.quantity)<=Number(p.minimum)).length,value=products.reduce((s,p)=>s+Number(p.quantity)*Number(p.cost),0);
- $('totalProducts').textContent=products.length;$('totalUnits').textContent=total;$('lowCount').textContent=low;$('stockValue').textContent=money(value);
- const q=$('search').value.toLowerCase(),f=$('filter').value;
- const list=products.filter(p=>(`${p.name} ${p.barcode} ${p.category}`.toLowerCase().includes(q))&&(f==='all'||(f==='low'?Number(p.quantity)<=Number(p.minimum):Number(p.quantity)>Number(p.minimum))));
- $('productRows').innerHTML=list.map(p=>{let isLow=Number(p.quantity)<=Number(p.minimum);return `<tr><td><span class="product-name">${esc(p.name)}</span><span class="sub">${esc(p.category||'Sem categoria')}</span></td><td>${esc(p.barcode||'—')}</td><td class="qty">${p.quantity}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><span class="${isLow?'low':'ok'}">${isLow?'● Baixo':'● Normal'}</span></td><td><div class="actions"><button class="soft mini" onclick="adjust('${p.id}',1)" title="Adicionar uma unidade">＋</button><button class="soft mini" onclick="adjust('${p.id}',-1)" title="Retirar uma unidade">−</button><button class="soft mini" onclick="editProduct('${p.id}')">Editar</button><button class="danger mini" onclick="removeProduct('${p.id}')">Excluir</button></div></td></tr>`}).join('');
- $('empty').style.display=list.length?'none':'block';
+const KEY='frota_uniao_br_data_v1';let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{trucks:[],trips:[]}}catch(e){return{trucks:[],trips:[]}}}
+
+const DB_NAME='FrotaUniaoBR_DB', DB_VERSION=1, STORE='dados';
+function openFleetDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponível'));return}const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function persistDB(){const d=await openFleetDB();return new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put({id:'principal',payload:db,updatedAt:new Date().toISOString()});tx.oncomplete=()=>{d.close();resolve(true)};tx.onerror=()=>{d.close();reject(tx.error)}})}
+async function hydrateDB(){try{const d=await openFleetDB();const saved=await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get('principal');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});d.close();if(saved&&saved.payload){db=saved.payload;renderAll()}else{await persistDB()}}catch(e){console.warn('Banco local indisponível; usando armazenamento de contingência.',e);try{localStorage.setItem(KEY,JSON.stringify(db))}catch(_){} }}
+function save(){renderAll();persistDB().then(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){/* IndexedDB é o armazenamento principal */}}).catch(e=>{console.error(e);toast('Atenção: não foi possível gravar no banco local. Faça um backup.')})}
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmt(n){return Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1})}
+function dateFmt(v){return v?new Date(v).toLocaleString('pt-BR'):'—'}
+function nowLocal(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=({dashboard:'Visão geral',trucks:'Caminhões',trips:'Viagens',reports:'Relatórios'})[id];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openTruck(id){let t=db.trucks.find(x=>x.id===id);document.getElementById('truckForm').reset();document.getElementById('truckId').value=t?.id||'';document.getElementById('truckModalTitle').textContent=t?'Editar caminhão':'Cadastrar caminhão';if(t){truckPlate.value=t.plate;truckBrand.value=t.brand||'';truckModel.value=t.model||'';truckKm.value=t.currentKm}document.getElementById('truckModal').classList.add('show')}
+document.getElementById('truckForm').onsubmit=async e=>{e.preventDefault();let id=truckId.value,old=db.trucks.find(t=>t.id===id),photo=old?.photo||'';let f=truckPhoto.files[0];if(f){if(f.size>3*1024*1024){toast('A foto deve ter até 3 MB.');return}photo=await resizeImage(f)}let data={id:id||uid(),name:(truckBrand.value.trim()+' '+truckModel.value.trim()).trim()||'Caminhão',plate:truckPlate.value.trim().toUpperCase(),brand:truckBrand.value.trim(),model:truckModel.value.trim(),currentKm:Number(truckKm.value),photo};if(!data.plate){return}if(db.trucks.some(t=>t.plate===data.plate&&t.id!==id)){toast('Já existe um caminhão cadastrado com essa placa.');return}if(old)Object.assign(old,data);else db.trucks.push(data);save();closeModal('truckModal');toast(old?'Cadastro atualizado!':'Caminhão cadastrado!')};
+function resizeImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1000/im.width,700/im.height,1);c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
+function truckCard(t){return `<article class="truck-card"><div class="truck-photo" ${t.photo?`style="background-image:url('${t.photo}')"`:''}>${t.photo?'':'🚛'}</div><div class="truck-info"><h3>${esc(t.name || 'Caminhão')}</h3><span class="plate">${esc(t.plate)}</span><div class="subtle" style="margin-top:8px">${esc([t.brand,t.model].filter(Boolean).join(' · ')||'Marca/modelo não informados')}</div><div class="truck-meta"><span>Hodômetro atual</span><b class="km">${fmt(t.currentKm)} km</b></div><div class="toolbar" style="margin-top:14px"><button class="secondary" onclick="openTruck('${t.id}')">Editar</button><button class="secondary" onclick="openTrip('${t.id}')">Iniciar viagem</button><button class="danger" onclick="deleteTruck('${t.id}')">Excluir</button></div></div></article>`}
+function deleteTruck(id){let t=db.trucks.find(x=>x.id===id);if(db.trips.some(x=>x.truckId===id&&x.status==='active')){toast('Finalize a viagem em andamento antes de excluir.');return}if(confirm(`Excluir ${t.name} (${t.plate})? O histórico de viagens será mantido.`)){db.trucks=db.trucks.filter(x=>x.id!==id);save();toast('Caminhão excluído.')}}
+function openTrip(truckId){if(!db.trucks.length){toast('Cadastre um caminhão primeiro.');showPage('trucks');return}if(truckId&&db.trips.some(x=>x.truckId===truckId&&x.status==='active')){toast('Este caminhão já possui uma viagem em andamento.');return}tripForm.reset();tripTruck.innerHTML='<option value="">Selecione o caminhão</option>'+db.trucks.map(t=>`<option value="${t.id}" ${t.id===truckId?'selected':''}>${esc(t.name || 'Caminhão')} — ${esc(t.plate)}</option>`).join('');tripStartDate.value=nowLocal();updateTripStart();tripModal.classList.add('show')}
+function updateTripStart(){let t=db.trucks.find(x=>x.id===tripTruck.value);tripStartKm.value=t?fmt(t.currentKm)+' km':''}
+document.getElementById('tripForm').onsubmit=e=>{e.preventDefault();let t=db.trucks.find(x=>x.id===tripTruck.value);if(!t)return;if(db.trips.some(x=>x.truckId===t.id&&x.status==='active')){toast('Este caminhão já está em viagem.');return}db.trips.unshift({id:uid(),truckId:t.id,plate:t.plate,truckName:t.name||'Caminhão',startKm:t.currentKm,endKm:null,origin:tripOrigin.value.trim(),destination:tripDestination.value.trim(),startDate:tripStartDate.value,finishDate:null,notes:tripNotes.value.trim(),finishNotes:'',status:'active'});save();closeModal('tripModal');toast('Viagem iniciada! KM inicial registrado automaticamente.');showPage('trips')};
+function openFinish(id){let tr=db.trips.find(x=>x.id===id);finishTripId.value=id;finishStartKm.value=fmt(tr.startKm)+' km';finishEndKm.value='';finishEndKm.min=tr.startKm;finishDate.value=nowLocal();finishNotes.value='';finishInfo.textContent=`${tr.truckName} · ${tr.plate} · ${tr.origin} → ${tr.destination}`;finishModal.classList.add('show')}
+document.getElementById('finishForm').onsubmit=e=>{e.preventDefault();let tr=db.trips.find(x=>x.id===finishTripId.value),end=Number(finishEndKm.value);if(end<tr.startKm){toast('O KM final não pode ser menor que o KM inicial.');return}let t=db.trucks.find(x=>x.id===tr.truckId);tr.endKm=end;tr.finishDate=finishDate.value;tr.finishNotes=finishNotes.value.trim();tr.status='done';if(t)t.currentKm=end;save();closeModal('finishModal');toast('Viagem finalizada! KM atualizado para a próxima saída.');showPage('trips')};
+
+let selectedTripId=null;
+function openTripDetails(id){
+ const tr=db.trips.find(x=>x.id===id);if(!tr)return;selectedTripId=id;
+ const distance=tr.endKm==null?null:Number(tr.endKm)-Number(tr.startKm);
+ const status=tr.status==='active'?'Em andamento':'Finalizada';
+ const safe=(v)=>esc(v||'—');
+ document.getElementById('tripDetailsContent').innerHTML=`
+  <div class="detail-hero"><small>${safe(tr.truckName||'Caminhão')} · ${safe(tr.plate)}</small><strong>${safe(tr.origin)} → ${safe(tr.destination)}</strong><small>${status}</small></div>
+  <div class="detail-grid">
+   <div class="detail-item"><div class="detail-label">KM inicial</div><div class="detail-value">${fmt(tr.startKm)} km</div></div>
+   <div class="detail-item"><div class="detail-label">KM final</div><div class="detail-value">${tr.endKm==null?'Ainda não informado':fmt(tr.endKm)+' km'}</div></div>
+   <div class="detail-item"><div class="detail-label">Distância percorrida</div><div class="detail-value">${distance==null?'Viagem em andamento':fmt(distance)+' km'}</div></div>
+   <div class="detail-item"><div class="detail-label">Status</div><div class="detail-value">${status}</div></div>
+   <div class="detail-item"><div class="detail-label">Data e hora de saída</div><div class="detail-value">${dateFmt(tr.startDate)}</div></div>
+   <div class="detail-item"><div class="detail-label">Data e hora de chegada</div><div class="detail-value">${tr.finishDate?dateFmt(tr.finishDate):'Ainda não chegou'}</div></div>
+   <div class="detail-item full"><div class="detail-label">Observações de saída</div><div class="detail-value" style="font-weight:450">${safe(tr.notes)}</div></div>
+   <div class="detail-item full"><div class="detail-label">Observações de chegada</div><div class="detail-value" style="font-weight:450">${safe(tr.finishNotes)}</div></div>
+  </div>`;
+ document.getElementById('detailFinishBtn').style.display=tr.status==='active'?'':'none';
+ document.getElementById('tripDetailsModal').classList.add('show');
 }
+function openEditTrip(){
+ const tr=db.trips.find(x=>x.id===selectedTripId);if(!tr)return;
+ document.getElementById('editTripId').value=tr.id;
+ document.getElementById('editTripTruck').value=(tr.truckName||'Caminhão')+' — '+tr.plate;
+ document.getElementById('editTripStatus').value=tr.status==='active'?'Em andamento':'Finalizada';
+ document.getElementById('editTripOrigin').value=tr.origin||'';
+ document.getElementById('editTripDestination').value=tr.destination||'';
+ document.getElementById('editTripStartKm').value=tr.startKm??'';
+ document.getElementById('editTripEndKm').value=tr.endKm??'';
+ document.getElementById('editTripStartDate').value=tr.startDate||'';
+ document.getElementById('editTripFinishDate').value=tr.finishDate||'';
+ document.getElementById('editTripNotes').value=tr.notes||'';
+ document.getElementById('editTripFinishNotes').value=tr.finishNotes||'';
+ closeModal('tripDetailsModal');document.getElementById('editTripModal').classList.add('show');
+}
+document.getElementById('editTripForm').onsubmit=e=>{
+ e.preventDefault();const id=document.getElementById('editTripId').value,tr=db.trips.find(x=>x.id===id);if(!tr)return;
+ const start=Number(document.getElementById('editTripStartKm').value),endRaw=document.getElementById('editTripEndKm').value.trim(),end=endRaw===''?null:Number(endRaw);
+ if(end!==null&&end<start){toast('O KM final não pode ser menor que o KM inicial.');return}
+ if(tr.status==='done'&&end===null){toast('Informe o KM final para uma viagem finalizada.');return}
+ if(tr.status==='active'&&end!==null){toast('Finalize a viagem pelo botão Finalizar antes de informar o KM final.');return}
+ tr.origin=document.getElementById('editTripOrigin').value.trim();
+ tr.destination=document.getElementById('editTripDestination').value.trim();
+ tr.startKm=start;tr.endKm=end;
+ tr.startDate=document.getElementById('editTripStartDate').value;
+ tr.finishDate=document.getElementById('editTripFinishDate').value||null;
+ tr.notes=document.getElementById('editTripNotes').value.trim();
+ tr.finishNotes=document.getElementById('editTripFinishNotes').value.trim();
+ const completed=db.trips.filter(x=>x.truckId===tr.truckId&&x.status==='done').sort((a,b)=>String(b.finishDate||b.startDate).localeCompare(String(a.finishDate||a.startDate)));
+ const latest=completed[0],truck=db.trucks.find(x=>x.id===tr.truckId);
+ if(truck&&latest?.id===tr.id)truck.currentKm=Number(tr.endKm);
+ save();closeModal('editTripModal');toast('Viagem atualizada com sucesso!');openTripDetails(id);
+};
+function finishFromDetails(){if(!selectedTripId)return;closeModal('tripDetailsModal');openFinish(selectedTripId)}
+function renderTrips(){
+ let q=(document.getElementById('tripSearch')?.value||'').toLowerCase(),filter=document.getElementById('tripFilter')?.value||'';
+ let arr=db.trips.filter(x=>(!filter||x.status===filter)&&[x.plate,x.truckName,x.origin,x.destination].join(' ').toLowerCase().includes(q));
+ document.getElementById('tripTable').innerHTML=arr.length?`<table><thead><tr><th>Caminhão</th><th>Trajeto</th><th>KM inicial</th><th>KM final</th><th>Distância</th><th>Saída</th><th>Status / ação</th></tr></thead><tbody>${arr.map(tr=>`<tr class="trip-row" tabindex="0" role="button" title="Clique para ver todos os detalhes" onclick="openTripDetails('${tr.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTripDetails('${tr.id}')}"><td><b>${esc(tr.truckName || 'Caminhão')}</b><br><span class="subtle">${esc(tr.plate)}</span></td><td><span class="trip-route">${esc(tr.origin)}</span><br><span class="subtle">↓ ${esc(tr.destination)}</span><br><span class="trip-open-hint">Clique para ver detalhes</span></td><td>${fmt(tr.startKm)} km</td><td>${tr.endKm==null?'—':fmt(tr.endKm)+' km'}</td><td>${tr.endKm==null?'—':`<b>${fmt(tr.endKm-tr.startKm)} km</b>`}</td><td>${dateFmt(tr.startDate)}</td><td>${tr.status==='active'?`<span class="badge">Em andamento</span><br><button class="primary" style="margin-top:7px" onclick="event.stopPropagation();openFinish('${tr.id}')">Finalizar</button>`:'<span class="badge">Finalizada</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma viagem encontrada.</div>';
+}
+
+function renderAll(){let done=db.trips.filter(t=>t.status==='done'),active=db.trips.filter(t=>t.status==='active'),total=db.trips.length,km=done.reduce((a,t)=>a+t.endKm-t.startKm,0),pct=(n)=>total?Math.round(n/total*100):0;let pd=pct(done.length),pa=pct(active.length);document.getElementById('pctDone').textContent=pd+'%';document.getElementById('pctActive').textContent=pa+'%';document.getElementById('barDone').style.width=pd+'%';document.getElementById('barActive').style.width=pa+'%';document.getElementById('countDone').textContent=done.length+' de '+total+' viagens';document.getElementById('countActive').textContent=active.length+' de '+total+' viagens';sTrucks.textContent=db.trucks.length;sTrips.textContent=db.trips.length;sKm.textContent=fmt(km)+' km';sActive.textContent=db.trips.filter(t=>t.status==='active').length;rKm.textContent=fmt(km)+' km';rTrips.textContent=done.length;rAvg.textContent=fmt(done.length?km/done.length:0)+' km';rTrucks.textContent=db.trucks.length;truckList.innerHTML=db.trucks.length?db.trucks.map(truckCard).join(''):'<div class="empty">Nenhum caminhão cadastrado. Clique em “Cadastrar caminhão” para começar.</div>';dashTrucks.innerHTML=db.trucks.length?db.trucks.slice(0,4).map(truckCard).join(''):'<div class="empty">Sua frota aparecerá aqui após o cadastro.</div>';let recent=db.trips.slice(0,5);document.getElementById('recent').innerHTML=recent.length?`<table><thead><tr><th>Veículo</th><th>Trajeto</th><th>Distância</th><th>Data</th><th>Status</th></tr></thead><tbody>${recent.map(t=>`<tr><td><b>${esc(t.plate)}</b></td><td>${esc(t.origin)} → ${esc(t.destination)}</td><td>${t.endKm==null?'Em aberto':fmt(t.endKm-t.startKm)+' km'}</td><td>${dateFmt(t.startDate)}</td><td>${t.status==='active'?'<span class="badge">Em andamento</span>':'<span class="badge">Finalizada</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ainda não há viagens registradas.</div>';let byTruck=db.trucks.map(t=>({t,km:done.filter(x=>x.truckId===t.id).reduce((a,x)=>a+x.endKm-x.startKm,0),count:done.filter(x=>x.truckId===t.id).length}));reportTable.innerHTML=byTruck.length?`<table><thead><tr><th>Caminhão</th><th>Placa</th><th>Viagens concluídas</th><th>% das viagens concluídas</th><th>KM rodados</th><th>KM atual</th></tr></thead><tbody>${byTruck.map(x=>`<tr><td>${esc(x.t.name)}</td><td>${esc(x.t.plate)}</td><td>${x.count}</td><td><b>${done.length?Math.round(x.count/done.length*100):0}%</b></td><td><b>${fmt(x.km)} km</b></td><td>${fmt(x.t.currentKm)} km</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Cadastre caminhões para gerar relatórios.</div>';if(document.getElementById('trips').classList.contains('active'))renderTrips()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('productForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value,barcode=$('barcode').value.trim();if(barcode&&products.some(p=>p.barcode===barcode&&p.id!==id)){notify('Esse código de barras já está cadastrado.');return}
- let p={id:id||String(Date.now()),name:$('name').value.trim(),barcode,category:$('category').value.trim(),quantity:Number($('quantity').value),minimum:Number($('minimum').value),cost:Number($('cost').value),price:Number($('price').value)};
- if(id){products=products.map(x=>x.id===id?p:x);notify('Produto atualizado!')}else{products.push(p);notify('Produto cadastrado!')}persist();resetForm();
-});
-function resetForm(){$('productForm').reset();$('editId').value='';$('quantity').value=0;$('minimum').value=5;$('cost').value=0;$('price').value=0;$('formTitle').textContent='＋ Cadastrar produto';$('saveBtn').textContent='Salvar produto'}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;for(let k of ['name','barcode','category','quantity','minimum','cost','price'])$(k).value=p[k]??'';$('formTitle').textContent='✎ Editar produto';$('saveBtn').textContent='Salvar alterações';$('formPanel').scrollIntoView({behavior:'smooth'})}
-function removeProduct(id){let p=products.find(x=>x.id===id);if(p&&confirm(`Excluir "${p.name}" do estoque?`)){products=products.filter(x=>x.id!==id);persist();notify('Produto excluído.')}}
-function adjust(id,n){let p=products.find(x=>x.id===id);if(!p)return;if(n<0&&p.quantity<1){notify('Não há unidades para retirar.');return}p.quantity=Number(p.quantity)+n;persist();notify(n>0?'Uma unidade adicionada.':'Uma unidade retirada.')}
-async function openScanner(){
- $('scannerModal').classList.add('open');$('scanStatus').textContent='Iniciando câmera...';
- if(!('BarcodeDetector'in window)){$('scanStatus').textContent='Este navegador não oferece leitura de código pela câmera. Use um leitor USB/Bluetooth (que digita o código no campo) ou abra no Chrome atualizado em Android.';return}
- try{detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=stream;await $('video').play();scanning=true;$('scanStatus').textContent='Câmera ativa. Centralize o código na imagem.';scanFrame()}catch(err){$('scanStatus').textContent='Não foi possível abrir a câmera. Verifique a permissão e se a página está em HTTPS.'}
+function exportCSV(){let rows=[['Caminhão','Placa','Origem','Destino','KM inicial','KM final','KM rodados','Saída','Chegada','Status'],...db.trips.map(t=>[t.truckName,t.plate,t.origin,t.destination,t.startKm,t.endKm??'',t.endKm==null?'':t.endKm-t.startKm,t.startDate,t.finishDate||'',t.status])];let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='relatorio-frota-uniao-br.csv';a.click();URL.revokeObjectURL(a.href)}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='backup-frota-uniao-br.json';a.click();URL.revokeObjectURL(a.href);toast('Backup baixado.')}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.trucks)||!Array.isArray(x.trips))throw 0;if(confirm('Importar este backup? Os dados atuais serão substituídos.')){db=x;save();toast('Backup restaurado.')}}catch(err){toast('Arquivo de backup inválido.')}e.target.value=''};r.readAsText(f)}
+
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+ const dark=document.body.classList.contains('dark');
+ localStorage.setItem('frota_uniao_br_theme',dark?'dark':'light');
+ document.getElementById('themeToggle').textContent=dark?'☀ Tema claro':'☾ Tema escuro';
 }
-async function scanFrame(){if(!scanning)return;try{let codes=await detector.detect($('video'));if(codes.length){$('barcode').value=codes[0].rawValue;closeScanner();$('name').focus();notify('Código lido! Complete os dados do produto.');return}}catch(e){}scanLoop=requestAnimationFrame(scanFrame)}
-function closeScanner(){scanning=false;if(scanLoop)cancelAnimationFrame(scanLoop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('scannerModal').classList.remove('open')}
-function exportCSV(){let rows=[['Nome','Codigo de barras','Categoria','Quantidade','Estoque minimo','Custo','Preco'],...products.map(p=>[p.name,p.barcode,p.category,p.quantity,p.minimum,p.cost,p.price])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('\uFEFF'+csv,'estoque.csv','text/csv;charset=utf-8');}
-function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function importFile(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let text=reader.result;if(file.name.endsWith('.json')){let data=JSON.parse(text);if(!Array.isArray(data))throw Error();products=data}else{let lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1);products=lines.map(line=>{let a=line.match(/("([^"]|"")*"|[^;]*)(;|$)/g)||[];let v=a.map(x=>x.replace(/;$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));return{id:String(Date.now()+Math.random()),name:v[0]||'Produto',barcode:v[1]||'',category:v[2]||'',quantity:Number(v[3])||0,minimum:Number(v[4])||0,cost:Number(v[5])||0,price:Number(v[6])||0}})}persist();notify('Importação concluída!')}catch(err){notify('Não foi possível importar esse arquivo.')}e.target.value=''};reader.readAsText(file)}
-render();
+(function initTheme(){
+ const dark=localStorage.getItem('frota_uniao_br_theme')==='dark';
+ document.body.classList.toggle('dark',dark);
+ const b=document.getElementById('themeToggle');
+ if(b)b.textContent=dark?'☀ Tema claro':'☾ Tema escuro';
+})();
+renderAll();
+hydrateDB();
 </script>
-</body>
-</html>
+</body></html>
